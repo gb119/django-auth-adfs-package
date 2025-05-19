@@ -6,8 +6,8 @@ package:
   version: '{{ version }}'
 
 source:
-  url: https://files.pythonhosted.org/packages/4e/fd/dbbc6b653cd4b5f3e27e605b3337e9934254f6a3a03405a6d7cbf8e1ead0/django_auth_adfs-{{ version }}.tar.gz
-  sha256: 5bdd283df8ce5c22c4084ceb6cd4a3bafd35b8323caf10e065975757344a2486
+  url: https://files.pythonhosted.org/packages/dd/cf/5bac48dc59e2591906369c396d5c6dde551aa93b2da7547e6ea33d3a770e/django_auth_adfs-1.15.0.tar.gz
+  sha256: 453495b45fe9d554e4bad060ec7a7890fc541428a9c69b82e15653b0f1cd0f3a
   
 build:
   noarch: python
