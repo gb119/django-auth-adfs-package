@@ -1,8 +1,11 @@
- --- a/pyproject.toml
- +++ b/pyproject.toml
- @@ -41,4 +41,4 @@
-  django = [
-         { version = '^4.2', python = '>=3.9 <3.10' },
- -    { version = '^4.2 || ^5 || ^6', python = '>=3.10' },
- +    { version = '>=4.2,<7', python = '>=3.10' },
-  ]
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -40,7 +40,7 @@
+ python = '^3.9'
+ django = [
+     { version = '^4.2', python = '>=3.9 <3.10' },
+-    { version = '^4.2 || ^5 || ^6', python = '>=3.10' },
++    { version = '>=4.2,<7', python = '>=3.10' },
+ ]
+ requests = '*'
+ urllib3 = '*'
