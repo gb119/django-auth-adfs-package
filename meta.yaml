@@ -1,5 +1,6 @@
 {% set name = "django-auth-adfs" %}
 {% set version = "1.16.0" %}
+{% set python_min = "3.12" %}
 
 package:
   name: '{{ name|lower }}'
@@ -10,37 +11,42 @@ source:
   sha256: 2af853fcfc8365c9b43dbeda909c799798ad2aaf2d23ccbddd313066f3c0707d
   patches:
     - fix-django-poetry-dependency.patch
-  
+
 build:
   noarch: python
-  number: 1
-  script: {{ PYTHON }} -m pip install . -vv
+  number: 2
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
 
 requirements:
   host:
-    - python >=3.12
+    - python {{ python_min }}
     - pip
-    - poetry
+    - poetry-core >=2
   run:
-    - python >=3.12
-    - django >=5.2
-    - six
+    - python >={{ python_min }}
+    - "django >=5.2,<7"
     - requests
     - urllib3
     - cryptography
-    - pyjwt[crypto]
+    - pyjwt
 
 test:
   imports:
     - django_auth_adfs
+  requires:
+    - python {{ python_min }}
+    - pip
+  commands:
+    - python -m pip check
 
 about:
   home: https://github.com/snok/django-auth-adfs
-  license: BSD
+  license: BSD-2-Clause
   license_family: BSD
   license_file: 'LICENSE'
-  summary: 'A Django authentication backend for Microsoft ADFS and AzureAD'''
+  summary: A Django authentication backend for Microsoft ADFS and Azure AD
   dev_url: https://github.com/snok/django-auth-adfs
 
 extra:
-  recipe-maintainers: https://github.com/gb119/
+  recipe-maintainers:
+    - gb119
