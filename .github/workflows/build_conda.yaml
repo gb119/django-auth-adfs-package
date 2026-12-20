@@ -25,7 +25,8 @@ jobs:
       - name: Build and test the package
         shell: bash -el {0}
         run: |
-          conda build . --python 3.12 --override-channels -c conda-forge \
+          conda run --name build --no-capture-output conda-build --version
+          conda run --name build --no-capture-output conda-build . --python 3.12 --override-channels -c conda-forge \
             --no-anaconda-upload --package-format conda \
             --output-folder "$RUNNER_TEMP/conda-packages"
       - name: Upload the package to Anaconda
@@ -34,5 +35,6 @@ jobs:
         env:
           ANACONDA_TOKEN: ${{ secrets.ANACONDA }}
         run: |
-          anaconda --token "$ANACONDA_TOKEN" upload --force --user phygbu --label main \
+          conda run --name build --no-capture-output anaconda --token "$ANACONDA_TOKEN" \
+            upload --force --user phygbu --label main \
             "$RUNNER_TEMP"/conda-packages/noarch/django-auth-adfs-*.conda
