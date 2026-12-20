@@ -1,13 +1,13 @@
 {% set name = "django-auth-adfs" %}
-{% set version = "1.14.0" %}
+{% set version = "1.16.0" %}
 
 package:
   name: '{{ name|lower }}'
   version: '{{ version }}'
 
 source:
-  url: https://files.pythonhosted.org/packages/dd/cf/5bac48dc59e2591906369c396d5c6dde551aa93b2da7547e6ea33d3a770e/django_auth_adfs-1.15.0.tar.gz
-  sha256: 453495b45fe9d554e4bad060ec7a7890fc541428a9c69b82e15653b0f1cd0f3a
+  url: https://files.pythonhosted.org/packages/4b/e9/2513662195c0a1b308ff18b8dc7ce1b45b1ee35ee2dc65fcf8fee6134e64/django_auth_adfs-1.16.0.tar.gz
+  sha256: 2af853fcfc8365c9b43dbeda909c799798ad2aaf2d23ccbddd313066f3c0707d
   
 build:
   noarch: python
