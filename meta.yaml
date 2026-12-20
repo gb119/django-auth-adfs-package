@@ -8,10 +8,12 @@ package:
 source:
   url: https://files.pythonhosted.org/packages/4b/e9/2513662195c0a1b308ff18b8dc7ce1b45b1ee35ee2dc65fcf8fee6134e64/django_auth_adfs-1.16.0.tar.gz
   sha256: 2af853fcfc8365c9b43dbeda909c799798ad2aaf2d23ccbddd313066f3c0707d
+  patches:
+    - fix-django-poetry-dependency.patch
   
 build:
   noarch: python
-  number: 0
+  number: 1
   script: {{ PYTHON }} -m pip install . -vv
 
 requirements:
